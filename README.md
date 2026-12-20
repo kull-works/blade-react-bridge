@@ -1,19 +1,84 @@
-# Blade React Bridge (Composer)
+# Blade React Bridge
+
+Turn native Laravel Blade into a React single-page application — without
+writing any React.
+
+Laravel executes your Blade exactly as usual. The bridge takes the final
+HTML, converts it in the browser into a React element tree, and lets React
+handle reconciliation, SPA navigation, forms, history and script lifecycle.
+Your controllers, views and routes do not change.
+
+It also lightens the site automatically:
+
+- HTML minification and gzip
+- Images resized and served as WebP with `srcset`
+- CSS/JS minified, gzipped and cached immutably for a year
+- SPA page cache and link prefetch for fast navigation
+- Debugbar disabled on SPA fragment requests
+
+Measured on a real Botble site: homepage assets 14.1 MB -> 1.27 MB,
+HTML transfer 460 KB -> 50 KB, cached navigation ~0.75 s.
+
+## Installation
 
 ```bash
 composer require kullworks/blade-react-bridge
 php artisan vendor:publish --tag=blade-react-assets
-php artisan vendor:publish --tag=blade-react-config   # optional
 ```
 
 The middleware registers itself in the `web` group automatically.
-No Blade changes needed. `?__raw=1` shows the original page.
+Optionally publish the configuration:
 
-## Private install (before Packagist)
-Add to the project `composer.json`:
-```json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/YOUR-ACCOUNT/blade-react-bridge" }
-]
+```bash
+php artisan vendor:publish --tag=blade-react-config
 ```
-then `composer require kullworks/blade-react-bridge:dev-main`.
+
+Requirements: PHP 8.1+, Laravel 9–13, GD extension for image optimization.
+
+## Configuration
+
+`config/blade-react.php`:
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `except` | admin/dashboard/login/api/feed... | Paths left untouched |
+| `minify` | `true` | Minify HTML |
+| `compress` | `true` | Gzip HTML |
+| `optimize_assets` | `true` | WebP images + minified CSS/JS |
+| `page_cache` | `600` | SPA page cache seconds (`0` disables) |
+| `debugbar` | `false` | Keep Debugbar on SPA requests |
+
+Add `?__raw=1` to any URL to see the original page without the bridge.
+
+## How it works
+
+```text
+Native Blade
+  -> Laravel executes Blade normally
+  -> final HTML
+  -> browser parses it into a DOM
+  -> DOM converted into a React element tree
+  -> React renders and manages SPA navigation without reloads
+```
+
+Because Laravel still executes the real Blade, everything Blade can do
+keeps working: `@extends`, `@include`, `@php`, custom directives, Eloquent
+methods, Carbon, pagination HTML, CSRF, validation errors and old input.
+
+Script lifecycle is managed per page: classic library scripts (jQuery,
+plugins) load once and persist, inline and module scripts re-run per page,
+listeners/timers/observers from page scripts are cleaned up on navigation,
+and `DOMContentLoaded`/`load` handlers fire on every SPA page.
+
+## Notes
+
+- Every navigation still renders Blade on the server; the page cache and
+  prefetch hide most of that latency for guests.
+- Livewire, WebSockets and strict CSP without `'unsafe-eval'` need extra
+  adapters and are not covered yet.
+- Original image/CSS/JS files are never modified; optimized copies are
+  cached under `storage/app/blade-react/`.
+
+## License
+
+Proprietary — KullWorks.
