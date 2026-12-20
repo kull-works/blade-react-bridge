@@ -24,5 +24,6 @@
     "minimum-stability": "stable",
     "suggest": {
         "laravel/framework": "Required by the host application (9.x-13.x)"
-    }
+    },
+    "homepage": "https://kullworks.com"
 }
