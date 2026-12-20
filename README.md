@@ -1,5 +1,10 @@
 ![Blade React Bridge](art/banner.png)
 
+[![Latest Version](https://img.shields.io/packagist/v/kullworks/blade-react-bridge)](https://packagist.org/packages/kullworks/blade-react-bridge)
+[![PHP Version](https://img.shields.io/packagist/dependency-v/kullworks/blade-react-bridge/php)](https://packagist.org/packages/kullworks/blade-react-bridge)
+[![Downloads](https://img.shields.io/packagist/dt/kullworks/blade-react-bridge)](https://packagist.org/packages/kullworks/blade-react-bridge)
+[![License](https://img.shields.io/badge/license-proprietary-purple)](LICENSE)
+
 # Blade React Bridge
 
 Turn native Laravel Blade into a React single-page application — without
@@ -35,7 +40,25 @@ Optionally publish the configuration:
 php artisan vendor:publish --tag=blade-react-config
 ```
 
-Requirements: PHP 8.1+, Laravel 9–13, GD extension for image optimization.
+
+## Requirements and supported versions
+
+| Dependency | Supported | Unsupported |
+| --- | --- | --- |
+| PHP | 8.1 – 8.4 | < 8.1, 9.x (not released/tested) |
+| Laravel | 9.x, 10.x, 11.x, 12.x, 13.x | < 9.x, 14.x (not released/tested) |
+| illuminate/support | ^9.0 \| ^10.0 \| ^11.0 \| ^12.0 \| ^13.0 | other majors |
+| ext-gd | required (image optimization) | — |
+| ext-json | required | — |
+
+No other Composer packages are required. React and ReactDOM are bundled
+inside `runtime.js`; you do not install them separately, and Node.js is
+not needed at runtime.
+
+Versioning follows Semantic Versioning: the current release line is
+**1.x** (see [Releases](https://github.com/kull-works/blade-react-bridge/releases)
+and [Packagist](https://packagist.org/packages/kullworks/blade-react-bridge)
+for the exact latest version).
 
 ## Configuration
 
