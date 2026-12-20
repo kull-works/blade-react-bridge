@@ -1,3 +1,5 @@
+![Blade React Bridge](art/banner.png)
+
 # Blade React Bridge
 
 Turn native Laravel Blade into a React single-page application — without
