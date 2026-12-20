@@ -50,6 +50,23 @@ Requirements: PHP 8.1+, Laravel 9–13, GD extension for image optimization.
 | `page_cache` | `600` | SPA page cache seconds (`0` disables) |
 | `debugbar` | `false` | Keep Debugbar on SPA requests |
 
+
+### Environment variables
+
+Control the bridge from `.env` without publishing the config:
+
+```dotenv
+BLADE_REACT_PAGE_CACHE=600
+BLADE_REACT_MINIFY=true
+BLADE_REACT_COMPRESS=true
+BLADE_REACT_OPTIMIZE_ASSETS=true
+BLADE_REACT_DEBUGBAR=false
+```
+
+`BLADE_REACT_PAGE_CACHE` is the SPA page-cache lifetime in seconds.
+Set it to `0` to disable the page cache entirely (content changes then
+appear immediately, at the cost of slower navigation).
+
 Add `?__raw=1` to any URL to see the original page without the bridge.
 
 ## How it works
