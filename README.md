@@ -83,4 +83,4 @@ and `DOMContentLoaded`/`load` handlers fire on every SPA page.
 
 ## License
 
-Proprietary — KullWorks.
+Proprietary — © 2026 KullWorks. All rights reserved. See [LICENSE](LICENSE). No use, copying or redistribution without written permission from KullWorks.
