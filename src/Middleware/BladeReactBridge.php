@@ -65,7 +65,13 @@ class BladeReactBridge
             return $response;
         }
 
+        $mode = strtolower((string) config('blade-react.mode', 'front'));
         foreach ((array) config('blade-react.except', []) as $pattern) {
+            // In dashboard/both mode the dashboard paths are in scope even
+            // though the default except list contains them.
+            if ($mode !== 'front' && in_array($pattern, (array) config('blade-react.dashboard_paths', []), true)) {
+                continue;
+            }
             if ($request->is($pattern)) {
                 return $response;
             }
