@@ -79,12 +79,18 @@ for the exact latest version).
 Control the bridge from `.env` without publishing the config:
 
 ```dotenv
+BLADE_REACT_MODE=front
 BLADE_REACT_PAGE_CACHE=600
 BLADE_REACT_MINIFY=true
 BLADE_REACT_COMPRESS=true
 BLADE_REACT_OPTIMIZE_ASSETS=true
 BLADE_REACT_DEBUGBAR=false
 ```
+
+`BLADE_REACT_MODE` selects where the bridge runs: `front` (default,
+public site only), `dashboard` (admin/dashboard paths only, for
+Blade dashboards), or `both`. Inertia/React dashboards are always
+skipped automatically.
 
 `BLADE_REACT_PAGE_CACHE` is the SPA page-cache lifetime in seconds.
 Set it to `0` to disable the page cache entirely (content changes then
