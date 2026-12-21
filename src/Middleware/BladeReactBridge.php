@@ -6,8 +6,30 @@ use Symfony\Component\HttpFoundation\Response;
 
 class BladeReactBridge
 {
+    // BLADE_REACT_MODE: front (default) = public site only,
+    // dashboard = admin/dashboard paths only, both = everywhere.
+    protected function inScope(Request $request): bool
+    {
+        $mode = strtolower((string) config('blade-react.mode', 'front'));
+        if ($mode === 'both') {
+            return true;
+        }
+        $isDashboard = false;
+        foreach ((array) config('blade-react.dashboard_paths', ['admin', 'admin/*', 'dashboard', 'dashboard/*']) as $pattern) {
+            if ($request->is($pattern)) {
+                $isDashboard = true;
+                break;
+            }
+        }
+        return $mode === 'dashboard' ? $isDashboard : ! $isDashboard;
+    }
+
     public function handle(Request $request, Closure $next): Response
     {
+        if (! $this->inScope($request)) {
+            return $next($request);
+        }
+
         if ($request->header('X-Blade-React') && config('blade-react.debugbar', false) === false) {
             config(['debugbar.enabled' => false]);
         }
